@@ -15,12 +15,22 @@ import zai from "../assets/models/zai.svg?raw"
 import qwen from "../assets/models/qwen.svg?raw"
 import cursor from "../assets/models/cursor.svg?raw"
 import typesafe from "../assets/models/typesafeai.svg?raw"
+import padlock from "../assets/models/padlock.svg?raw"
 
 const LINKEDIN_ACTIVITY = "https://www.linkedin.com/in/pierre-prudhomme-14b145222/recent-activity/all/"
 
 // Everything opens in the viewer: articles render as a reading page from
 // src/data/articles.js (PDF kept as a download), posts show their text.
 const items = [
+  {
+    id: "rsa-ecc",
+    kind: "Article",
+    meta: "dec 2026",
+    marks: [padlock],
+    title: "RSA and ECC encryption being decoded ?",
+    blurb: "US frontier AI labs disclose advances that affect cryptography in use, and Washington and Big Tech push post-quantum.",
+    href: "#articles",
+  },
   {
     id: "anthropic-monopoly",
     kind: "Article",

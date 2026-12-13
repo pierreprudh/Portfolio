@@ -11,6 +11,30 @@
 // { table: { head, rows, foot, caption } }
 
 export const articleContent = {
+  "rsa-ecc": {
+    subtitle: "AI advances against RSA and elliptic curves, and the push to post-quantum cryptography",
+    byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
+    date: "December 2026",
+    blocks: [
+      { p: "As you may have seen this week a really big issue was raised, following internal research from AI frontier lab they reportedly made very big advancements in the decryption field. X and Reddit claimed that AI solved RSA encryption." },
+      { p: "Some context first, RSA isn't secure because it's impossible to break. It's secure because breaking it takes too long. Its strength rests on one assumption: factoring a huge number into its two primes (Riemann hypothesis helped ?) is out of reach for any classical computer in a useful amount of time, on the order of years or more per key. Banks, web traffic, VPNs and SSH have all relied on that bet: nobody has enough compute or time to get at the data. (Blockchains like Bitcoin rely on elliptic curves (ECC) rather than RSA, but it's the same bet.) [@rsawiki]" },
+      { p: "But with the quantum computing since capacity went through the roof the question was also raised, could quantum computing break RSA and ECC encryption ? Currently the answer was no, or at least it was too resources consuming to try it according to the number of quantum computer existing." },
+      { p: "On December 1, the NSA published an advisory, \"Immediate Actions to Push Toward Post-Quantum.\" [@nsaadvisory] On December 2, the White House cyber office (ONCD), the NSA and CISA followed with a joint statement, \"Recent Advances in Cryptographic and Cybersecurity Capabilities.\" It says US frontier AI labs privately disclosed discoveries that affect \"some cryptography currently in use.\" [@cisastatement] The same day, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published their own joint statement. It urges companies to migrate to the NIST Post-Quantum Cryptography (PQC) standards as fast as possible. [@industrystatement]" },
+      { p: "This resulted in the cryptography market going completely down (bitcoin at an all time low of 50000), and other companies being dragged down in the dust." },
+
+      { h: "More detailed dive-in" },
+      { p: "RSA et ECC ne sont plus sûrs : il est urgent de basculer vers le chiffrement post-AI (PAIC) [@paic1]" },
+      { p: "RSA et ECC ne protègent plus vos échanges. Gardez vos certificats, mais passez dès maintenant vos clés de session au chiffrement PAIC [@paic2]" },
+    ],
+    references: {
+      rsawiki: { author: "Wikipédia", title: "Chiffrement RSA", url: "https://fr.wikipedia.org/wiki/Chiffrement_RSA" },
+      nsaadvisory: { author: "The Quantum Insider", title: "NSA Urges National Security Systems to Accelerate Post-Quantum Cryptography Migration", date: "Dec 2, 2026", url: "https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/" },
+      cisastatement: { author: "ONCD, NSA and CISA", title: "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities", date: "Dec 2, 2026", url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" },
+      industrystatement: { author: "Google", title: "Joint statement on transition to post-quantum cryptography", date: "Dec 2, 2026", url: "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/" },
+      paic1: { author: "Further reading", title: "RSA et ECC ne sont plus sûrs : il est urgent de basculer vers le chiffrement post-AI (PAIC)" },
+      paic2: { author: "Further reading", title: "RSA et ECC ne protègent plus vos échanges. Gardez vos certificats, mais passez dès maintenant vos clés de session au chiffrement PAIC" },
+    },
+  },
   "anthropic-monopoly": {
     subtitle: "Nvidia's leadership crisis, a $10B IPO anchor and a chip-control week in Washington",
     byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
