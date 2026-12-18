@@ -11,6 +11,18 @@
 // { table: { head, rows, foot, caption } }
 
 export const articleContent = {
+  "mistral-5": {
+    subtitle: "Mistral 5 Flash and Nano, two open-weights MoE models from Mistral and Nvidia",
+    byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
+    date: "December 2026",
+    blocks: [
+      { figure: { src: "/articles/mistral/mistral-nvidia.jpg", alt: "Mistral and Nvidia logos on a front door numbered 5", caption: "Mistral × Nvidia" } },
+      { p: "Meet the new foster cats (Nemochonks) from Mistral and Nvidia, Mistral 5 Flash and Nano ! Two open-weights models offering top level quality (for open-weight) and performance at really good price and they claim that they are the best model at same weights !" },
+      { p: "Architecture wise it's a classic MoE model 95B params (7B activ) for nano and 422B params (24B active) for flash. Nano is the proud heir of mixtral 8x7b with also 7b experts and really good performance for adapted tasks. Mistral 5 Flash is the new flagship model of the company head-to-head with Chinese open-weights models !" },
+      { p: "Good comparativ is how they ran the model in intern and they compare it to a baseline with Opus-5.5 and this new model is getting close to the overall use." },
+    ],
+    references: {},
+  },
   "rsa-ecc": {
     subtitle: "AI advances against RSA and elliptic curves, and the push to post-quantum cryptography",
     byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
