@@ -17,7 +17,8 @@ import cursor from "../assets/models/cursor.svg?raw"
 import typesafe from "../assets/models/typesafeai.svg?raw"
 import padlock from "../assets/models/padlock.svg?raw"
 import mistral from "../assets/models/mistral.svg?raw"
-import liquidai from "../assets/models/liquidai.svg?raw"
+import liquidai from "../assets/models/liquidai.png"
+import { ModelMark } from "./ModelMark"
 
 const LINKEDIN_ACTIVITY = "https://www.linkedin.com/in/pierre-prudhomme-14b145222/recent-activity/all/"
 
@@ -162,11 +163,8 @@ const KindLabel = ({ kind }) =>
     </span>
   )
 
-const Mark = ({ svg }) => (
-  <span
-    className="inline-flex text-[44px] md:text-[52px] text-foreground [&>svg]:block"
-    dangerouslySetInnerHTML={{ __html: svg }}
-  />
+const Mark = ({ mark }) => (
+  <ModelMark mark={mark} svgClass="text-[44px] md:text-[52px]" imgClass="h-[44px] md:h-[52px]" />
 )
 
 // KLIDE connector-card shape: kind and verb on top, the mark as the hero,
@@ -195,7 +193,7 @@ const ArticleCard = ({ item, hidden, onOpen }) => {
       </span>
 
       <span className="my-6 md:my-7 flex h-14 items-center justify-center gap-4" aria-hidden="true">
-        {item.marks.map((svg, i) => <Mark key={i} svg={svg} />)}
+        {item.marks.map((svg, i) => <Mark key={i} mark={svg} />)}
       </span>
 
       <span className="line-clamp-2 text-[14px] font-semibold leading-snug tracking-tight text-foreground">
@@ -400,7 +398,7 @@ const Viewer = ({ item, onClose }) => {
             <div className="flex items-center gap-4 border-b border-border/60 px-5 md:px-7 py-4">
               <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
                 {item.marks.map((svg, i) => (
-                  <span key={i} className="inline-flex text-[22px] text-foreground [&>svg]:block" dangerouslySetInnerHTML={{ __html: svg }} />
+                  <ModelMark key={i} mark={svg} svgClass="text-[22px]" imgClass="h-[22px]" />
                 ))}
               </span>
               <div className="min-w-0 flex-1">
@@ -447,7 +445,7 @@ const Viewer = ({ item, onClose }) => {
                 <article className="mx-auto max-w-2xl px-6 md:px-10 py-10 md:py-14 text-left">
                   <div className="flex justify-center gap-5 mb-10" aria-hidden="true">
                     {item.marks.map((svg, i) => (
-                      <span key={i} className="inline-flex text-[64px] text-foreground [&>svg]:block" dangerouslySetInnerHTML={{ __html: svg }} />
+                      <ModelMark key={i} mark={svg} svgClass="text-[64px]" imgClass="h-[64px]" />
                     ))}
                   </div>
                   <h4 className="text-2xl md:text-[2rem] leading-tight font-semibold tracking-tight text-foreground">

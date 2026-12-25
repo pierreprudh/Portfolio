@@ -1,5 +1,6 @@
 import { Fragment, useMemo } from "react"
 import { ArrowUpRight } from "lucide-react"
+import { ModelMark } from "./ModelMark"
 
 // Renders an article from src/data/articles.js as a reading page:
 // web typography, numbered citations linking to the reference list.
@@ -88,7 +89,7 @@ export const ArticleReader = ({ item, content, marks }) => {
       <header className="mb-10 md:mb-12">
         <div className="flex gap-4 mb-8" aria-hidden="true">
           {marks.map((svg, i) => (
-            <span key={i} className="inline-flex text-[44px] text-foreground [&>svg]:block" dangerouslySetInnerHTML={{ __html: svg }} />
+            <ModelMark key={i} mark={svg} svgClass="text-[44px]" imgClass="h-[44px]" />
           ))}
         </div>
         <h4 className="text-[1.9rem] md:text-[2.5rem] leading-[1.1] font-bold tracking-tight text-foreground">
@@ -162,7 +163,7 @@ export const ArticleReader = ({ item, content, marks }) => {
                   src={b.figure.src}
                   alt={b.figure.alt}
                   loading="lazy"
-                  className="w-full rounded-xl border border-border/60 bg-muted"
+                  className={`w-full rounded-xl border border-border/60 ${b.figure.darkInvert ? "dark:invert" : "bg-muted"}`}
                 />
                 <figcaption className="mt-3 text-[13px] leading-snug text-muted-foreground">
                   <span className="font-medium text-foreground/70">Figure {fig}.</span> {inl(b.figure.caption)}

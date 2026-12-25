@@ -17,6 +17,7 @@ export const articleContent = {
     byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
     date: "December 2026",
     blocks: [
+      { figure: { src: "/articles/liquidai/wordmark.png", alt: "LiquidAI logo", caption: "LiquidAI", darkInvert: true } },
       { h: "The problem nobody talks about" },
       { p: "So I was running LFM3-1.7B on my M5 MacBook Pro the other day, and I noticed something annoying. The model is tiny — 1.7B parameters, about 1 GB in Q4_0. My M5 has ~100 GB/s of memory bandwidth. Simple math says I should get way more than 100 tokens per second." },
       { p: "But I was getting 109 tok/s. And the GPU was sitting there doing... nothing. Waiting." },
