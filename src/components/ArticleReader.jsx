@@ -18,6 +18,7 @@ const numberReferences = (blocks) => {
   }
   for (const b of blocks) {
     if (b.p) scan(b.p)
+    if (b.quote) scan(b.quote)
     if (b.list) b.list.forEach(scan)
     if (b.box) b.box.items.forEach(scan)
     if (b.figure) scan(b.figure.caption)
@@ -26,9 +27,10 @@ const numberReferences = (blocks) => {
   return order
 }
 
-// **bold** and *italic*, applied to a citation-free fragment
+// **bold**, *italic* and `code`, applied to a citation-free fragment
 const Emphasis = ({ text }) =>
-  text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+  text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+    if (part.startsWith("`")) return <code key={i} className="rounded-md border border-border/60 bg-foreground/[0.05] px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">{part.slice(1, -1)}</code>
     if (part.startsWith("**")) return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
     if (part.startsWith("*") && part.length > 1) return <em key={i}>{part.slice(1, -1)}</em>
     return <Fragment key={i}>{part}</Fragment>
@@ -111,6 +113,20 @@ export const ArticleReader = ({ item, content, marks }) => {
             )
           }
           if (b.p) return <p key={i} className="mb-5">{inl(b.p)}</p>
+          if (b.quote) {
+            return (
+              <blockquote key={i} className="my-6 border-l-2 border-primary/50 pl-4 text-foreground/70">
+                {inl(b.quote)}
+              </blockquote>
+            )
+          }
+          if (b.code) {
+            return (
+              <pre key={i} className="my-6 overflow-x-auto rounded-xl border border-border/60 bg-foreground/[0.04] px-4 py-3 text-[13px] leading-relaxed scroll-thin">
+                <code className="font-mono text-foreground/90">{b.code}</code>
+              </pre>
+            )
+          }
           if (b.list) {
             return (
               <ul key={i} className="mb-5 space-y-1.5 pl-1">
@@ -164,7 +180,7 @@ export const ArticleReader = ({ item, content, marks }) => {
                     <thead>
                       <tr className="border-b border-foreground/30">
                         {head.map((h, j) => (
-                          <th key={h} className={`py-2.5 font-semibold text-foreground ${j > 0 ? "text-right" : "text-left"}`}>{h}</th>
+                          <th key={`${h}-${j}`} className={`py-2.5 font-semibold text-foreground ${j > 0 ? "text-right" : "text-left"}`}>{h}</th>
                         ))}
                       </tr>
                     </thead>

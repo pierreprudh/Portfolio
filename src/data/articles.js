@@ -1,16 +1,99 @@
 // Long-form articles as structured content, rendered as a reading page in the
 // Articles viewer (the PDF stays available as a download).
 //
-// Inline syntax in text: **bold**, *italic*, and citations as [@key] or
+// Inline syntax in text: **bold**, *italic*, `code`, and citations as [@key] or
 // [@a, @b]. References are numbered in order of first citation, like
 // biblatex's sorting=none.
 //
 // Blocks: { h } section heading · { p } paragraph · { list: [...] }
-// { box: { title, items } } key-figures callout
+// { box: { title, items } } key-figures callout · { quote } blockquote
+// { code } preformatted block
 // { figure: { src, alt, caption } }
 // { table: { head, rows, foot, caption } }
 
 export const articleContent = {
+  "lfm3-dflash2": {
+    subtitle: "Speculative decoding on a base M5 MacBook Pro — 4.8× faster, and why your laptop benefits more than a Max.",
+    byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",
+    date: "December 2026",
+    blocks: [
+      { h: "The problem nobody talks about" },
+      { p: "So I was running LFM3-1.7B on my M5 MacBook Pro the other day, and I noticed something annoying. The model is tiny — 1.7B parameters, about 1 GB in Q4_0. My M5 has ~100 GB/s of memory bandwidth. Simple math says I should get way more than 100 tokens per second." },
+      { p: "But I was getting 109 tok/s. And the GPU was sitting there doing... nothing. Waiting." },
+      { p: "Here's the thing about running LLMs on a Mac: **it's not compute-bound, it's memory-bound.** Every single token requires reading the entire model's weights from RAM to the GPU. 1 GB of weights, read again for every token. The GPU finishes computing in microseconds and then twiddles its thumbs while the next batch of weights crawls over from memory." },
+      { p: "Like a chef whose ingredients arrive one grain of rice at a time by bicycle." },
+
+      { h: "The hidden gear: speculative decoding" },
+      { p: "Now here's the trick that LiquidAI just shipped for LFM3." },
+      { p: "What if a tiny \"drafter\" model — we're talking 338M parameters, basically pocket change next to the 1.7B target — guessed the next few tokens? And then the big model verified them all at once, reading its weights ONCE instead of five times?" },
+      { code: `Without drafter:  [read 1GB] → token → [read 1GB] → token → [read 1GB] → token
+With drafter:     [tiny model guesses 5 tokens] → [read 1GB ONCE] → verify all 5 → keep the good ones` },
+      { p: "When the drafter is right, you get 5 tokens for the price of 1. When it's wrong? You lose nothing — the big model just generates the correct token itself. **The output is mathematically identical.** The drafter only changes how fast tokens arrive, never which tokens arrive." },
+      { p: "It's lossless. It's free speed." },
+
+      { h: "LiquidAI just shipped this" },
+      { p: "On December 21, LiquidAI released **LFM3-DFlash2** — draft models for LFM3-1.7B and LFM3-VL-2B, plus a reference Metal engine called `lfm3-metal`." },
+      { p: "Their headline claim, measured on an M5 Max:" },
+      { quote: "LFM3-1.7B: 1,353 tokens/s vs 400 without a drafter — **3.4× faster**" },
+      { p: "They also released DSpark drafters for older chips like the M4, but no engine for those yet. The `lfm3-metal` engine requires M5 or newer (Metal 4 Neural Accelerators)." },
+
+      { h: "I ran it on a base M5 (16 GB, not Max)" },
+      { p: "Not a Max. Not a Pro. Just the standard MacBook Pro with 16 GB of RAM. Same Q4_0 quantization, same prompts, three runs each:" },
+      { table: {
+        head: ["Prompt", "Baseline", "DFlash2", "Speedup", "Greedy", "Speedup"],
+        rows: [
+          ["**Prose** (400-word story)", "109.3 tok/s", "**520.1 tok/s**", "**4.8×**", "**630.1 tok/s**", "**5.8×**"],
+          ["**Code** (LRU cache module)", "93.6 tok/s", "**296.7 tok/s**", "**3.2×**", "**409.0 tok/s**", "**4.4×**"],
+        ],
+      } },
+      { p: "Accepted tokens per verification pass: **7.97** (prose) and **4.52** (code) with sampling, out of a max of 15." },
+
+      { h: "Wait, the base M5 beats the Max?" },
+      { p: "Yes. And this is the part I find really interesting." },
+      { p: "LiquidAI's M5 Max got 3.4×. My base M5 got **4.8×** on prose. At first I thought I must have made a mistake. But then I thought about it for a second and it actually makes perfect sense." },
+      { p: "The M5 Max has more memory bandwidth, so its baseline is already fast (400 tok/s vs my 109). But that also means there's less idle GPU time to reclaim. The base M5 has less bandwidth, so the GPU sits idle *more* often — and the drafter fills that idle time with useful work." },
+      { p: "**The slower your baseline, the more speculative decoding helps.**" },
+      { table: {
+        head: ["Chip", "Baseline", "With DFlash2", "Speedup"],
+        rows: [
+          ["M5 Max (LiquidAI's numbers)", "400 tok/s", "1,353 tok/s", "3.4×"],
+          ["**M5 base (my measurements)**", "**109 tok/s**", "**520 tok/s**", "**4.8×**"],
+        ],
+      } },
+      { p: "The underdog benefits most. If you have an older or lower-tier chip, you might actually see *bigger* relative gains than the flagship machines." },
+
+      { h: "Why code benefits less than prose" },
+      { p: "Code is less predictable than prose. When writing a story, the next sentence often follows patterns the drafter has seen a million times. When writing code, variable names, logic branches, and syntax are harder to guess." },
+      { p: "The data shows this clearly: prose accepts ~8 tokens per pass, code accepts ~4.5. The drafter is right almost twice as often on prose." },
+      { p: "This matters if you're using LLMs for coding agents — speculative decoding helps, but not as dramatically as it does for chat or content generation." },
+
+      { h: "Try it yourself (2 minutes)" },
+      { p: "You need an M5 or newer Mac, Xcode Command Line Tools, and uv [@uv]:" },
+      { code: `git clone https://github.com/Liquid4All/lfm3-metal.git
+cd lfm3-metal
+make
+uv run chat.py            # first run downloads ~1.5 GB of Q4_0 weights
+uv run chat.py --plain    # baseline without drafter, for comparison` },
+      { p: "The model is small enough to run comfortably on 16 GB. The drafter adds only ~300 MB." },
+
+      { h: "What this means for edge AI" },
+      { p: "Speculative decoding isn't new — the technique has been in research for years. But until now it's been mostly confined to server GPUs with custom infrastructure. LiquidAI packaged it into a single `git clone && make` for consumer Apple hardware." },
+      { p: "A few things I think are important here:" },
+      { list: [
+        "**Edge devices get datacenter techniques.** Your laptop can now use optimizations previously reserved for server farms.",
+        "**Older hardware gets a second life.** The worse your baseline, the more you gain. When DSpark engines land for M4, those machines could see similar relative benefits.",
+        "**The memory wall is being attacked from both sides.** Better quantization (fewer bits per weight) and speculative decoding (fewer reads per token) compound each other.",
+      ] },
+      { p: "I posted my full benchmark data on the lfm3-metal GitHub repo [@benchmark] and the HF model page [@hfpage]. The benchmark script is nothing fancy — three prompts, same prompts for baseline and drafter runs." },
+      { p: "The hidden gear was always there. Now there's a key." },
+      { p: "*Benchmarks run on a base M5 MacBook Pro (16 GB) with lfm3-metal at commit 18ba8fc, Q4_0 quantization, temperature 0.1 / top-k 50 / repetition penalty 1.1 (LiquidAI's recommended sampling). Greedy runs use --greedy. All prompts and the benchmark script are available on request.*" },
+    ],
+    references: {
+      uv: { author: "Astral", title: "uv documentation", url: "https://docs.astral.sh/uv/" },
+      benchmark: { author: "GitHub", title: "lfm3-metal benchmark data (issue #10)", url: "https://github.com/Liquid4All/lfm3-metal/issues/10" },
+      hfpage: { author: "Hugging Face", title: "LFM3-1.7B-DFlash2 discussion", url: "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2/discussions/1" },
+    },
+  },
   "mistral-5": {
     subtitle: "Mistral 5 Flash and Nano, two open-weights MoE models from Mistral and Nvidia",
     byline: "Pierre Prudhomme · Applied AI Engineer, Ontraak",

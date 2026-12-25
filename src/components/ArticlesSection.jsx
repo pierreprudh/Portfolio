@@ -17,12 +17,22 @@ import cursor from "../assets/models/cursor.svg?raw"
 import typesafe from "../assets/models/typesafeai.svg?raw"
 import padlock from "../assets/models/padlock.svg?raw"
 import mistral from "../assets/models/mistral.svg?raw"
+import liquidai from "../assets/models/liquidai.svg?raw"
 
 const LINKEDIN_ACTIVITY = "https://www.linkedin.com/in/pierre-prudhomme-14b145222/recent-activity/all/"
 
 // Everything opens in the viewer: articles render as a reading page from
 // src/data/articles.js (PDF kept as a download), posts show their text.
 const items = [
+  {
+    id: "lfm3-dflash2",
+    kind: "Article",
+    meta: "dec 2026",
+    marks: [liquidai],
+    title: "Your Mac is sitting on a hidden gear (and I measured how fast it goes)",
+    blurb: "Speculative decoding on a base M5 MacBook Pro — 4.8× faster, and why your laptop benefits more than a Max.",
+    href: "#articles",
+  },
   {
     id: "mistral-5",
     kind: "Article",
